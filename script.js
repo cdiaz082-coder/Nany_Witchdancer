@@ -312,7 +312,7 @@ window.addEventListener('pageshow', function(){
       'click',
       function(){
 
-        openPortal('stickers.html');
+        openPortal('/stickers');
 
       }
     );
@@ -328,7 +328,7 @@ window.addEventListener('pageshow', function(){
       'click',
       function(){
 
-        openPortal('umbral.html');
+        openPortal('/umbral');
 
       }
     );
@@ -369,7 +369,7 @@ document.addEventListener('click', function (event) {
   const link = target && target.closest ? target.closest('a[href]') : null;
   if (!link) return;
   const destination = new URL(link.href, location.href);
-  if (destination.origin !== location.origin || !destination.pathname.endsWith('/umbral.html')) return;
+  if (destination.origin !== location.origin || !['/umbral', '/umbral.html'].includes(destination.pathname)) return;
   // Los enlaces directos a artículos deben abrir silenciosamente.
   if (destination.hash.startsWith('#entrada-')) return;
   try { sessionStorage.setItem('nany-umbral-music-intent', '1'); } catch (_) {}
